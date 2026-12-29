@@ -1,6 +1,6 @@
 export const postSchema = {
   type: 'object',
-  required: ['userId', 'id', 'title', 'body', 'author'],
+  required: ['userId', 'id', 'title', 'body'],
   properties: {
     userId: { type: 'number' },
     id: { type: 'number' },
