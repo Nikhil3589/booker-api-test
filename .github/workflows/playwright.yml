@@ -21,7 +21,7 @@ jobs:
         run: npm ci
 
       - name: Run API tests
-        run: npx playwright test tests/post-schema.spec.js tests/users-schema.spec.js tests/Demo.spec.js
+        run: npx playwright test tests/post-schema.spec.js tests/users-schema.spec.js tests/Demo.spec.js tests/negative.spec.js
 
       - name: Upload report
         if: ${{ !cancelled() }}
