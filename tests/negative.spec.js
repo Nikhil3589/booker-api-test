@@ -24,8 +24,14 @@ expect(resp.statusText()).toBe('Not Found');
 });
 //3
 test('post booking with firstname', async ({request}) => {
-    const resp = await request.post(`${URL}/booking`);
-    expect (resp.status()).toBe(500);
-    expect (resp.statusText()).toBe('Internal server error');
+    // PREPARE
+  const body = { firstname: 'Nikhil' };
+
+  // SEND
+  const resp = await request.post(`${baseUrl}/booking`, { data: body });
+
+  // KNOWN DEFECT: a correct API returns 400. Restful-booker returns 500.
+  expect(resp.status()).toBe(500);
+  expect(await resp.text()).toBe('Internal Server Error');
 });
 
